@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #faf7f0;
+  --paper-raised: #ffffff;
+  --ink: #1c1b19;
+  --ink-soft: #6b6760;
+  --rule: #ddd6c8;
+  --owed: #225b41;
+  --owed-soft: #e6f0ea;
+  --owes: #a3392c;
+  --owes-soft: #fbe9e6;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-owed: var(--owed);
+  --color-owed-soft: var(--owed-soft);
+  --color-owes: var(--owes);
+  --color-owes-soft: var(--owes-soft);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+/* Perforated receipt edge: a row of paper-colored half-circles cut into the
+   bottom of the white card, like a tear-off slip. */
+.torn-edge-bottom {
+  position: relative;
+  padding-bottom: 1.25rem;
+}
+.torn-edge-bottom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10px;
+  background: var(--paper);
+  -webkit-mask-image: radial-gradient(circle at 10px 0, black 9px, transparent 9.5px);
+  mask-image: radial-gradient(circle at 10px 0, black 9px, transparent 9.5px);
+  -webkit-mask-size: 20px 10px;
+  mask-size: 20px 10px;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+}
+
+.dotted-rule {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--rule) 0,
+    var(--rule) 4px,
+    transparent 4px,
+    transparent 10px
+  );
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .receipt-enter {
+    animation: receipt-drop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes receipt-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
 }
